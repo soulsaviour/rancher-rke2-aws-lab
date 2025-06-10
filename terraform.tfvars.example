@@ -1,0 +1,10 @@
+aws_region   = "ap-south-1"
+allowed_cidr = "x.x.x.x/32" # curl -s https://checkip.amazonaws.com
+key_name     = "my-keypair"
+
+rancher_bootstrap_password = "changeme-bootstrap"
+rancher_admin_password     = "use-a-real-password-here"
+
+# pin these once you've confirmed a working combination
+# rancher_chart_version = ""
+# cert_manager_version  = ""
