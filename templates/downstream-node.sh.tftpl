@@ -1,0 +1,17 @@
+#!/bin/bash
+# Registers this node into the Rancher custom cluster with all three roles.
+# log: /var/log/rancher-register.log
+set -uo pipefail
+exec > >(tee -a /var/log/rancher-register.log) 2>&1
+
+# The EIP gets attached a few seconds after boot and Rancher's SG only allows
+# 443 from that EIP, so wait until Rancher actually answers.
+for i in $(seq 1 60); do
+  if curl -ksf https://${rancher_hostname}/ping >/dev/null; then
+    break
+  fi
+  echo "rancher not reachable yet ($i/60)"
+  sleep 15
+done
+
+${registration_command} --etcd --controlplane --worker
